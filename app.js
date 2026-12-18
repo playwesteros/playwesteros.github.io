@@ -1542,72 +1542,72 @@
   const TOUR_LESSONS = ['Basics', 'Money', 'Relations', 'Army'];
   const hubIs = (hub, sub) => () => currentHub === hub && currentSub === (sub || null) && !$('hubOverlay').hidden;
   const TOUR = [
-    // 1 — the screen itself
-    { lesson: 0, target: '.welcome-strip', eyebrow: 'A PRACTICE GAME', title: 'This is a real game',
-      body: '<p>Same screen, same buttons — the other houses are bots, so nothing here affects the game you joined.</p><p>Each round runs <b>Actions</b> → <b>Court</b> → <b>Resolution</b>.</p>' },
-    { lesson: 0, target: '#headerStats', eyebrow: 'THE TOP BAR', title: 'Your gold and army',
-      body: '<p>Always on screen. A throne icon appears if you are King, a hand if you are the Hand.</p>' },
-    { lesson: 0, target: '.brand-mark', eyebrow: 'THE TOP BAR', title: 'The sigil is your settings',
-      body: '<p>Name, colours, popups, and <b>How to play</b> to reopen this.</p>' },
-    { lesson: 0, target: '#roundPill', eyebrow: 'THE TOP BAR', title: 'Ready',
-      body: '<p>Tells the host you are done with the phase. Tap it again to take it back.</p>',
+    // 1 — the screen
+    { lesson: 0, target: '.welcome-strip', eyebrow: 'BASICS', title: 'Rounds',
+      body: '<p>Three phases each round: Actions, Court, Resolution.</p>' },
+    { lesson: 0, target: '#headerStats', eyebrow: 'BASICS', title: 'Gold and army',
+      body: '<p>Your totals, always on screen.</p>' },
+    { lesson: 0, target: '.brand-mark', eyebrow: 'BASICS', title: 'Settings',
+      body: '<p>Your name, colours, popups, and How to play.</p>' },
+    { lesson: 0, target: '#roundPill', eyebrow: 'BASICS', title: 'Ready',
+      body: '<p>Tells the host you are done with the phase.</p>',
       task: 'Press Ready', until: () => state?.ready?.me },
-    { lesson: 0, target: '#actionHub', eyebrow: 'THE ROUND', title: 'Everything lives in three menus',
-      body: '<p><b>Money</b>, <b>Relations</b> and <b>Army</b>. One lesson each from here.</p>' },
+    { lesson: 0, target: '#actionHub', eyebrow: 'BASICS', title: 'Three menus',
+      body: '<p>Money, Relations, Army. One each from here.</p>' },
 
     // 2 — money
-    { lesson: 1, target: '[data-hub="money"]', eyebrow: 'MONEY', title: 'Open Money',
-      body: '<p>The tile already shows your gold, your income minus upkeep, and your capitals.</p>',
-      task: 'Open the Money menu', until: hubIs('money') },
+    { lesson: 1, target: '[data-hub="money"]', eyebrow: 'MONEY', title: 'Money',
+      body: '<p>Gold, gifts and records.</p>',
+      task: 'Open Money', until: hubIs('money') },
     { lesson: 1, target: '.gold-button', eyebrow: 'MONEY', title: 'Income and upkeep',
-      body: '<p>Capitals pay you each round. Every unit costs <b>1 gold a round</b>, taken automatically — the only gold that ever leaves on its own.</p>' },
-    { lesson: 1, target: '[data-sub="gift"]', eyebrow: 'MONEY', title: 'Sending gold and troops',
-      body: '<p>Anything in your treasury can be handed to any player.</p>',
+      body: '<p>Capitals pay you each round. Every unit costs 1 gold a round, taken automatically.</p>' },
+    { lesson: 1, target: '[data-sub="gift"]', eyebrow: 'MONEY', title: 'Gifts',
+      body: '<p>Send gold or troops to anyone.</p>',
       task: 'Open Send money & troops', until: hubIs('money', 'gift'), enter: () => openHub('money') },
     { lesson: 1, target: '#giftForm', eyebrow: 'MONEY', title: 'Send a gift',
-      body: '<p>Pick a house, type an amount, send. It arrives at once and <b>cannot be taken back</b> — which is what makes it a promise.</p>',
-      task: 'Send gold or troops to a house', until: () => tourSaw('send-gift') },
+      body: '<p>It arrives at once. You cannot take it back.</p>',
+      task: 'Send gold or troops', until: () => tourSaw('send-gift'), enter: () => openHub('money', 'gift') },
     { lesson: 1, target: '[data-sub="reports"]', eyebrow: 'MONEY', title: 'Reports',
-      body: '<p>The ledger records every coin and soldier. Your gift is already in it.</p>',
+      body: '<p>Your ledger and past battles.</p>',
       task: 'Open Reports', until: hubIs('money', 'reports'), enter: () => openHub('money') },
     { lesson: 1, target: '#moneyLedger', eyebrow: 'MONEY', title: 'The ledger',
-      body: '<p>Filter it by kind; the totals run along the top. Battles sit below it.</p>' },
+      body: '<p>Every coin and soldier, filtered by kind.</p>' },
 
     // 3 — relations
-    { lesson: 2, target: '[data-hub="relations"]', eyebrow: 'RELATIONS', title: 'Open Relations',
-      body: '<p>Nothing in this menu is enforced. That is the point of it.</p>',
-      task: 'Open the Relations menu', until: hubIs('relations') },
-    { lesson: 2, target: '#allianceForm', eyebrow: 'RELATIONS', title: 'Offer an alliance',
-      body: '<p><b>Public</b> warns the realm off you both. <b>Secret</b> only the two of you know — which is how you keep a second set of friends.</p>',
+    { lesson: 2, target: '[data-hub="relations"]', eyebrow: 'RELATIONS', title: 'Relations',
+      body: '<p>Alliances, messages and tribute. None of it is enforced.</p>',
+      task: 'Open Relations', until: hubIs('relations') },
+    { lesson: 2, target: '#allianceForm', eyebrow: 'RELATIONS', title: 'Alliances',
+      body: '<p>Public ones the realm sees. Secret ones only your ally does.</p>',
       task: 'Offer an alliance', until: () => tourSaw('offer-alliance'), enter: () => openHub('relations', 'alliances') },
-    { lesson: 2, target: '#chatForm', eyebrow: 'RELATIONS', title: 'Send a raven',
-      body: '<p>Private messages. Pick who sees it. Nothing holds you to a word of it.</p>',
+    { lesson: 2, target: '#chatForm', eyebrow: 'RELATIONS', title: 'Messages',
+      body: '<p>Private. You choose who reads them.</p>',
       task: 'Send a message', until: () => tourSaw('send-chat'), enter: () => openHub('relations', 'messages') },
-    { lesson: 2, target: '#treatyForm', eyebrow: 'RELATIONS', title: 'Pay the crown',
-      body: '<p>The King has demanded <b>20 gold</b>. Refusing costs nothing in the rules and plenty at court.</p><p>Wear the crown yourself and this page becomes decrees, traitors and the Hand.</p>',
+    { lesson: 2, target: '#treatyForm', eyebrow: 'RELATIONS', title: 'Tribute',
+      body: '<p>The King has demanded 20 gold. Pay it or do not.</p>',
       task: 'Send a treaty', until: () => tourSaw('offer-treaty'), enter: () => openHub('relations', 'treaties') },
 
     // 4 — army
-    { lesson: 3, target: '[data-hub="army"]', eyebrow: 'ARMY', title: 'Open Army',
-      body: '<p>Armies are the only thing that takes a city — slow, costly, and visible once they move.</p>',
-      task: 'Open the Army menu', until: hubIs('army') },
+    { lesson: 3, target: '[data-hub="army"]', eyebrow: 'ARMY', title: 'Army',
+      body: '<p>Recruiting, spying and war.</p>',
+      task: 'Open Army', until: hubIs('army') },
     { lesson: 3, target: '#recruitForm', eyebrow: 'ARMY', title: 'Recruit',
-      body: '<p>Watch your upkeep climb as you buy. <b>Disband</b> beside it stops the bleeding.</p>',
+      body: '<p>Infantry 4 gold, ships 5. Each adds 1 gold a round to upkeep.</p>',
       task: 'Recruit some units', until: () => tourSaw('purchase'), enter: () => openHub('army', 'recruit') },
     { lesson: 3, target: '#spyForm', eyebrow: 'ARMY', title: 'Spies',
-      body: '<p>Army sizes are hidden from your enemies. This is how you find out. More gold, better odds.</p>',
+      body: '<p>Enemy army sizes are hidden. More gold, better odds.</p>',
       task: 'Send spies', until: () => tourSaw('spy'), enter: () => openHub('army', 'spies') },
-    { lesson: 3, target: '[data-action="open-map"][data-cat="map"]', eyebrow: 'ARMY', title: 'The war map',
-      body: '<p>Where every march starts.</p>',
+    { lesson: 3, target: '[data-action="open-map"][data-cat="map"]', eyebrow: 'ARMY', title: 'War map',
+      body: '<p>Where marches start.</p>',
       task: 'Open the war map', until: () => $('mapDialog').open, enter: () => openHub('army') },
     { lesson: 3, target: '#mapViewport', eyebrow: 'ARMY', title: 'Pick a target',
-      body: '<p>Tap a city to march on. Only house capitals can be attacked.</p>',
+      body: '<p>Only house capitals can be attacked.</p>',
       task: 'Choose a city', until: () => Boolean(warTargetId) },
     { lesson: 3, target: '#warPanel', eyebrow: 'ARMY', title: 'March',
-      body: '<p>Soldiers or ships, how many, go. Armies take rounds to arrive and can be called back until the phase ends.</p>',
+      body: '<p>Armies take rounds to arrive. You can call them back this phase.</p>',
       task: 'Send an army', until: () => tourSaw('plan-attack') },
-    { lesson: 3, target: '', eyebrow: 'DONE', title: 'That is the game',
-      body: '<p>Plan in Actions, talk in Court, find out in Resolution.</p><p>Leaving drops the practice game and puts you back with your own.</p>' }
+    { lesson: 3, target: '', eyebrow: 'DONE', title: 'That is it',
+      body: '<p>Leave whenever you are ready.</p>' }
   ];
 
   const tourSeen = new Set();
@@ -1625,13 +1625,12 @@
   }
   // Where the coach sits decides how much room the screen below it needs; both are published as
   // body classes and a CSS variable so the real game can pad itself clear of the card.
-  function tourCoachPlace(targetRect) {
+  // The edge that covers the target least, for the card at whatever size it is right now.
+  function tourCoachSpot(targetRect) {
     const coach = $('tutCoach');
     const w = coach.offsetWidth, h = coach.offsetHeight;
     const vw = window.innerWidth, vh = window.innerHeight, M = 16;
-    const narrow = vw <= 760;
-    // Try every edge the card could dock to and keep the one that covers the target least.
-    const spots = narrow
+    const spots = vw <= 760
       ? [['bottom', 0, vh - h, vw, h], ['top', 0, 0, vw, h]]
       : [['bottom', (vw - w) / 2, vh - h - M, w, h], ['top', (vw - w) / 2, M, w, h],
          ['right', vw - w - M, (vh - h) / 2, w, h], ['left', M, (vh - h) / 2, w, h]];
@@ -1641,24 +1640,28 @@
       const oy = Math.max(0, Math.min(targetRect.bottom, y + ch) - Math.max(targetRect.top, y));
       return ox * oy;
     };
-    let best = spots[0], bestArea = covered(spots[0]);
-    spots.slice(1).forEach(spot => { const a = covered(spot); if (a < bestArea - 500) { best = spot; bestArea = a; } });
-    // Some targets are simply too big to dodge — a map, a long form. Fold the card down to a
-    // single line rather than sit on controls the player has to reach.
-    // Only fold down on steps the player advances by acting on the game: a step that needs the
-    // Next button must keep it on screen.
-    if (!coachMinByHand && targetRect && TOUR[tutorialStep]?.until) {
-      const area = targetRect.width * targetRect.height;
-      // Too big to dodge, or taller than half the screen: fold down rather than sit on it.
-      const shouldMin = area > 0 && (bestArea / area > 0.22 || targetRect.height > vh * 0.55);
-      if (shouldMin !== coachMin) { coachMin = shouldMin; coach.classList.toggle('is-min', coachMin); return tourCoachPlace(targetRect); }
+    let best = spots[0], area = covered(spots[0]);
+    spots.slice(1).forEach(spot => { const a = covered(spot); if (a < area - 500) { best = spot; area = a; } });
+    return { mode: best[0], area };
+  }
+  function tourCoachPlace(targetRect) {
+    const coach = $('tutCoach');
+    // A step you finish by playing may fold the card to one line; a step that needs the Next
+    // button has to keep it on screen.
+    const mayFold = !coachMinByHand && Boolean(TOUR[tutorialStep]?.until);
+    if (!coachMinByHand) { coachMin = false; coach.classList.remove('is-min'); }
+    let pick = tourCoachSpot(targetRect);
+    // Covering any part of the target is worth avoiding: a form's first field sits at its top
+    // edge, and on a short screen the card reaches it from every edge. Fold down and try again.
+    if (pick.area > 0 && mayFold) {
+      coach.classList.add('is-min');
+      const folded = tourCoachSpot(targetRect);
+      if (folded.area < pick.area) { coachMin = true; pick = folded; }
+      else coach.classList.remove('is-min');
     }
-    coach.classList.toggle('is-min', coachMin);
-    const mode = best[0];
-    ['top', 'right', 'left'].forEach(m => coach.classList.toggle(`is-${m}`, mode === m));
-    document.body.classList.toggle('tut-coach-top', mode === 'top');
-    document.body.classList.toggle('tut-coach-bottom', mode === 'bottom');
-    document.body.style.setProperty('--tut-coach-h', `${mode === 'top' || mode === 'bottom' ? h : 0}px`);
+    ['top', 'right', 'left'].forEach(m => coach.classList.toggle(`is-${m}`, pick.mode === m));
+    document.body.classList.toggle('tut-coach-top', pick.mode === 'top');
+    document.body.classList.toggle('tut-coach-bottom', pick.mode === 'bottom');
   }
   function tourPlaceSpot() {
     tourHost();
@@ -1688,7 +1691,7 @@
   function tourSettle(ms = 700) {
     clearTimeout(settleTimer);
     const started = Date.now();
-    let last = '';
+    let last = '', rescrolled = false;
     const beat = () => {
       if (!tutorialOpen) return;
       tourPlaceSpot();
@@ -1696,21 +1699,45 @@
       const now = `${spot.style.top}|${spot.style.left}|${spot.style.width}|${spot.style.height}`;
       const moved = now !== last;
       last = now;
+      // Once the card has stopped moving, scroll again: the first scroll could not know which
+      // edge it would dock to, and a card at the top sits over whatever was scrolled under it.
+      if (!moved && !rescrolled) { rescrolled = true; tourScrollTo(TOUR[tutorialStep]); }
       if (Date.now() - started < ms || moved) settleTimer = setTimeout(() => requestAnimationFrame(beat), moved ? 40 : 90);
     };
     requestAnimationFrame(beat);
   }
+  // The element that actually scrolls a target into view, so the scroll can be done exactly
+  // rather than handed to scrollIntoView, which knows nothing about the coach card.
+  function tourScrollParent(node) {
+    let el = node.parentElement;
+    while (el && el !== document.body) {
+      const style = getComputedStyle(el);
+      if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 2) return el;
+      el = el.parentElement;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
   function tourScrollTo(step) {
-    if (!step.target) return;
+    if (!step || !step.target) return;
     const node = document.querySelector(step.target);
-    if (!node) return;
+    if (!node || !node.offsetParent) return;
+    const coach = $('tutCoach');
+    const card = coach.offsetHeight + 20;
+    const atTop = coach.classList.contains('is-top');
+    const side = coach.classList.contains('is-left') || coach.classList.contains('is-right');
+    const top = side ? 16 : (atTop ? card : 16);
+    const bottom = window.innerHeight - (side ? 16 : (atTop ? 16 : card));
     const r = node.getBoundingClientRect();
-    const coachH = $('tutCoach').offsetHeight + 24;
-    const coachTop = $('tutCoach').classList.contains('is-top');
-    const top = coachTop ? coachH : 70;
-    const bottom = window.innerHeight - (coachTop ? 20 : coachH);
     if (r.top >= top && r.bottom <= bottom) return;
-    node.scrollIntoView({ block: r.height > bottom - top ? 'start' : 'center', behavior: 'smooth' });
+    const band = Math.max(80, bottom - top);
+    const want = r.height > band ? top : top + (band - r.height) / 2;
+    const delta = Math.round(r.top - want);
+    if (!delta) return;
+    const parent = tourScrollParent(node);
+    const before = parent.scrollTop;
+    parent.scrollTop = before + delta;
+    const left = delta - (parent.scrollTop - before);
+    if (Math.abs(left) > 2 && parent !== document.scrollingElement) window.scrollBy(0, left);
   }
   // Called after anything happens: advances the moment the step's job is done.
   let tourAdvancing = false;
@@ -1777,7 +1804,7 @@
     });
     tourTick();
   }
-  function tourGo(index) { tutorialStep = index; renderTutorial(); window.__TUT_TARGET = TOUR[tutorialStep]?.target || ''; }
+  function tourGo(index) { tutorialStep = index; renderTutorial(); }
 
   function openTutorial(step = 0) {
     if (!state) { showToast('Still connecting — try the tutorial again in a moment.', 'error'); return; }
@@ -1795,12 +1822,25 @@
     overlay.hidden = true;
     if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
     document.body.classList.remove('tut-coach-top', 'tut-coach-bottom');
-    document.body.style.removeProperty('--tut-coach-h');
     $('tutCoach').classList.remove('is-min', 'is-top', 'is-right', 'is-left');
     if (tutorialLive) tutorialEndGame();
   }
   window.addEventListener('resize', () => { if (tutorialOpen) tourSettle(300); }, { passive: true });
-  window.addEventListener('scroll', () => { if (tutorialOpen) tourPlaceSpot(); }, { passive: true, capture: true });
+  // Scrolling moves the target every frame, so track it on rAF rather than per event.
+  let trackRaf = 0, trackUntil = 0;
+  function tourTrack() {
+    trackUntil = Date.now() + 260;
+    if (trackRaf) return;
+    const beat = () => {
+      tourPlaceSpot();
+      if (tutorialOpen && Date.now() < trackUntil) trackRaf = requestAnimationFrame(beat);
+      else trackRaf = 0;
+    };
+    trackRaf = requestAnimationFrame(beat);
+  }
+  window.addEventListener('scroll', () => { if (tutorialOpen) tourTrack(); }, { passive: true, capture: true });
+  window.addEventListener('wheel', () => { if (tutorialOpen) tourTrack(); }, { passive: true, capture: true });
+  window.addEventListener('touchmove', () => { if (tutorialOpen) tourTrack(); }, { passive: true, capture: true });
   // Any tap can open a menu or swap a panel, so re-measure as the screen settles afterwards.
   document.addEventListener('click', () => { if (!tutorialOpen) return; setTimeout(tourTick, 50); tourSettle(500); }, true);
 

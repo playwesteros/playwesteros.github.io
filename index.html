@@ -43,7 +43,7 @@
   <link rel="icon" type="image/png" href="./assets/iron-throne-fire-icon-tab.png?v=2">
   <script>
     // The one place to bump on every change: it versions the stylesheet and scripts too, so browsers never reuse stale copies.
-    window.APP_VERSION = '1.4.6';
+    window.APP_VERSION = '1.4.7';
     if (!window.PHONE_SHELL) document.write('<link rel="stylesheet" href="./style.css?v=' + APP_VERSION + '">');
   </script>
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script>
@@ -103,20 +103,20 @@
     <section class="realm-card panel experience-card">
       <p class="eyebrow">BEFORE YOU TAKE YOUR SEAT</p>
       <h1>Have you played before?</h1>
-      <p class="muted">We can drop you into a practice game against bots first.</p>
+      <p class="muted">We can start you with a practice round.</p>
       <div class="experience-choices">
         <button class="experience-choice" type="button" data-action="exp-new">
           <img src="./assets/ui-letter.png?v=3" alt="">
           <strong>This is my first time</strong>
-          <small>Learn by playing a round against bots. A few minutes.</small>
+          <small>A short practice round, about five minutes.</small>
         </button>
         <button class="experience-choice" type="button" data-action="exp-veteran">
           <img src="./assets/game-throne.png?v=3" alt="">
           <strong>I know what I’m doing</strong>
-          <small>Skip straight to the game.</small>
+          <small>Straight to the game.</small>
         </button>
       </div>
-      <p class="muted small-text">You can start it later from <b>How to play</b>, under the sigil in the top left.</p>
+      <p class="muted small-text">You can start it later from <b>How to play</b>, under the sigil.</p>
     </section>
   </main>
 
@@ -125,7 +125,6 @@
   <div id="tutorialOverlay" class="tut-overlay" hidden>
     <div class="tut-dim" id="tutDim" aria-hidden="true"><div class="tut-spot" id="tutSpot"></div></div>
     <aside class="tut-coach" id="tutCoach" role="dialog" aria-modal="false" aria-labelledby="tutTitle">
-      <button class="tut-min" id="tutMin" type="button" data-action="tut-min" aria-label="Collapse the tutorial card" title="Collapse"><span></span></button>
       <ol class="tut-rail" id="tutRail">
         <li><button type="button" data-action="tut-go" data-step="0"><span>1</span>Basics</button></li>
         <li><button type="button" data-action="tut-go" data-step="1"><span>2</span>Money</button></li>
@@ -133,6 +132,7 @@
         <li><button type="button" data-action="tut-go" data-step="3"><span>4</span>Army</button></li>
       </ol>
       <div class="tut-coach-body">
+        <button class="tut-min" id="tutMin" type="button" data-action="tut-min" aria-label="Collapse the tutorial card" title="Collapse"><span></span></button>
         <p class="eyebrow" id="tutEyebrow"></p>
         <h2 id="tutTitle"></h2>
         <div id="tutText"></div>

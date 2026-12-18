@@ -2,6 +2,14 @@
 
 Updated whenever a major change ships. Newest first.
 
+## v1.4.7 (Dec 18, 2026)
+- **The tutorial card no longer moves the game.** It had been padding the menus and the round screen to make room for itself, which shifted buttons around. It now floats over the top and changes nothing underneath.
+- **The spotlight keeps up when you scroll.** It was animating to each new position, so it trailed the page; it now tracks every frame and lands within a pixel.
+- **The card never sits on the thing it is pointing at.** It tries every edge, and if it would still cover any part of the target it folds down to a single line and tries again. This was covering the first field of a form on short screens.
+- **Scrolling a step into view allows for the card**, so a form is never parked underneath it.
+- **Shorter writing.** Every step is a line or two of plain text, and the padding is gone, including the opening blurb about it being a practice game.
+- **Smaller card**, and the collapse arrow moved off the lesson tabs.
+
 ## v1.4.6 (Nov 13, 2026)
 Tutorial polish, all from playing it:
 - **Darker wash** outside the spotlight, so the lit control reads as the only live thing on screen.
